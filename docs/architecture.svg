@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
 <title id="title">ShopLedger architecture and order flow</title>
-<desc id="desc">I am sure — Based on the source. Read the numbered checkout path down the left. The right maps the order register and Khata settlement paths, followed by the other routers, printable invoices, and configuration.</desc>
+<desc id="desc">I am sure — Based on the source. Read the numbered checkout path down the left. The right maps the stock checks and cancellation paths, followed by the other routers, printable invoices, and configuration.</desc>
 <style>
 text{font:16px sans-serif;fill:#17343c}.title{font-size:32px;font-weight:bold}.section{font-size:20px;font-weight:bold}.file{font-family:monospace;font-weight:bold}.small{font-size:14px}.num{fill:white;font-weight:bold;text-anchor:middle}.path{stroke:#226b71;stroke-width:2;fill:none}.box{fill:white;stroke:#b8cdca}.ticket{fill:#fff1d9;stroke:#a96517}
 </style>
@@ -8,36 +8,37 @@ text{font:16px sans-serif;fill:#17343c}.title{font-size:32px;font-weight:bold}.s
 <rect width="1200" height="800" fill="#f4f8f6"/>
 <text x="32" y="50" class="title">ShopLedger / architecture</text>
 <text x="32" y="79">I am sure — Source-verified modules and request paths</text>
-<rect x="922" y="40" width="20" height="20" class="ticket"/><text x="954" y="56">Ticket 2 scope</text>
+<rect x="922" y="40" width="20" height="20" class="ticket"/><text x="954" y="56">Ticket 3 scope</text>
 <text x="32" y="124" class="section">Placing an order</text>
-<text x="680" y="124" class="section">Order register and Khata ledger</text>
+<text x="680" y="124" class="section">Stock and cancellation</text>
 <g><rect class="box" x="32" y="144" width="591" height="60" rx="7"/><circle cx="60" cy="174" r="15" fill="#226b71"/><text class="num" x="60" y="180">1</text><text class="file" x="88" y="168">public/</text><text class="small" x="88" y="190">js/app.js reads the cart and posts it to /api/orders.</text><path class="path" d="M60 204v13" marker-end="url(#arrow)"/></g>
 <g><rect class="box" x="32" y="218" width="591" height="60" rx="7"/><circle cx="60" cy="248" r="15" fill="#226b71"/><text class="num" x="60" y="254">2</text><text class="file" x="88" y="242">server.js</text><text class="small" x="88" y="264">Parses JSON and mounts the order router under /api.</text><path class="path" d="M60 278v13" marker-end="url(#arrow)"/></g>
 <g><rect class="box" x="32" y="292" width="591" height="60" rx="7"/><circle cx="60" cy="322" r="15" fill="#226b71"/><text class="num" x="60" y="328">3</text><text class="file" x="88" y="316">routes/orders.js</text><text class="small" x="88" y="338">POST /orders → lib/store.js reads data/db.json.</text><path class="path" d="M60 352v13" marker-end="url(#arrow)"/></g>
-<g><rect class="box" x="32" y="366" width="591" height="60" rx="7"/><circle cx="60" cy="396" r="15" fill="#226b71"/><text class="num" x="60" y="402">4</text><text class="file" x="88" y="390">lib/inventory.js</text><text class="small" x="88" y="412">find resolves catalog prices and HSNs. check tests sellable stock.</text><path class="path" d="M60 426v13" marker-end="url(#arrow)"/></g>
+<g><rect class="ticket" x="32" y="366" width="591" height="60" rx="7"/><circle cx="60" cy="396" r="15" fill="#226b71"/><text class="num" x="60" y="402">4</text><text class="file" x="88" y="390">lib/inventory.js</text><text class="small" x="88" y="412">find validates each product ID. check enforces the combined stock limit.</text><path class="path" d="M60 426v13" marker-end="url(#arrow)"/></g>
 <g><rect class="box" x="32" y="440" width="591" height="60" rx="7"/><circle cx="60" cy="470" r="15" fill="#226b71"/><text class="num" x="60" y="476">5</text><text class="file" x="88" y="464">lib/coupons.js   ·   lib/pricing.js   ·   lib/tax.js</text><text class="small" x="88" y="486">Validate the coupon, allocate it across lines, then tax by slab.</text><path class="path" d="M60 500v13" marker-end="url(#arrow)"/></g>
-<g><rect class="box" x="32" y="514" width="591" height="60" rx="7"/><circle cx="60" cy="544" r="15" fill="#226b71"/><text class="num" x="60" y="550">6</text><text class="file" x="88" y="538"><tspan fill="#845016">lib/ledger.js</tspan>   ·   lib/inventory.js</text><text class="small" x="88" y="560">For Khata, chargeOrderToKhata checks credit. reserve deducts stock.</text><path class="path" d="M60 574v13" marker-end="url(#arrow)"/></g>
-<g><rect class="box" x="32" y="588" width="591" height="60" rx="7"/><circle cx="60" cy="618" r="15" fill="#226b71"/><text class="num" x="60" y="624">7</text><text class="file" x="88" y="612">lib/orders.js   ·   <tspan fill="#845016">lib/dates.js</tspan></text><text class="small" x="88" y="634">add assigns the next order ID, uses today, and appends the order.</text><path class="path" d="M60 648v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="514" width="591" height="60" rx="7"/><circle cx="60" cy="544" r="15" fill="#226b71"/><text class="num" x="60" y="550">6</text><text class="file" x="88" y="538">lib/ledger.js   ·   <tspan fill="#845016">lib/inventory.js</tspan></text><text class="small" x="88" y="560">For Khata, chargeOrderToKhata checks credit. reserve deducts stock.</text><path class="path" d="M60 574v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="588" width="591" height="60" rx="7"/><circle cx="60" cy="618" r="15" fill="#226b71"/><text class="num" x="60" y="624">7</text><text class="file" x="88" y="612">lib/orders.js   ·   lib/dates.js</text><text class="small" x="88" y="634">add assigns the next order ID, uses today, and appends the order.</text><path class="path" d="M60 648v13" marker-end="url(#arrow)"/></g>
 <g><rect class="box" x="32" y="662" width="591" height="60" rx="7"/><circle cx="60" cy="692" r="15" fill="#226b71"/><text class="num" x="60" y="698">8</text><text class="file" x="88" y="686">lib/store.js → data/db.json</text><text class="small" x="88" y="708">appendAudit records ORDER_CREATED. write saves the database.</text></g>
 <text x="32" y="765">HTTP 201 returns the saved order to the browser.</text>
 <path class="path" d="M623 248H678" marker-end="url(#arrow)"/>
 <rect class="ticket" x="680" y="144" width="488" height="142" rx="7"/>
-<text x="700" y="170" class="small">GET /api/orders</text>
-<text x="700" y="197" class="file">lib/orders.js · list only</text>
-<text x="700" y="220" class="file">lib/dates.js · normalizeDateKey</text>
-<text x="700" y="246" class="small">Range checks compare DD/MM/YYYY strings inclusively.</text>
-<text x="700" y="267" class="small">Newest-first sorting compares the stored date strings directly.</text>
+<text x="700" y="173" class="file">lib/inventory.js</text>
+<text x="700" y="201" class="small">getSellableStock = max(0, stock − reserved)</text>
+<text x="700" y="225" class="small">check allows exact stock and combines lines for each product.</text>
+<text x="700" y="249" class="small">reserve finds item.id and deducts qty from product.stock.</text>
+<text x="700" y="271" class="small">Checkout leaves product.reserved unchanged.</text>
 <rect class="ticket" x="680" y="300" width="488" height="167" rx="7"/>
-<text x="700" y="328" class="small">POST /api/customers/:id/settle</text>
-<text x="700" y="354" class="file">routes/customers.js → lib/ledger.js</text>
-<text x="700" y="380" class="small">recordSettlement adds the form amount to totalSettled</text>
-<text x="700" y="400" class="small">and recomputes the balance. The form sends a string.</text>
-<text x="700" y="425" class="small">The settlement entry stores Number(amount) and dates.today().</text>
-<text x="700" y="446" class="small">The router appends KHATA_SETTLEMENT and writes the store.</text>
+<text x="700" y="327" class="small">POST /api/orders/:id/cancel</text>
+<text x="700" y="353" class="file">lib/orders.js · cancel only</text>
+<text x="700" y="378" class="small">Reject repeat cancellations. Validate any Khata reversal in paise.</text>
+<text x="700" y="400" class="small">For pending orders, release matches item.id to product.id</text>
+<text x="700" y="422" class="small">and restores physical stock. Wholesale reservations stay intact.</text>
+<text x="700" y="444" class="small">Mark cancelled, apply the debit reversal, then audit and save.</text>
 <text x="680" y="505" class="section">Catalog, reporting and invoices</text>
 <rect class="box" x="680" y="521" width="488" height="183" rx="7"/>
 <text x="700" y="548" class="file">routes/products.js</text>
-<text x="700" y="568" class="small">Product catalog, available stock and active coupons</text>
+<text x="700" y="568" class="small">Catalog and coupons</text>
+<text x="873" y="568" class="small">routes/customers.js · Khata settlements</text>
 <text x="700" y="595" class="file">routes/reports.js → lib/reports.js</text>
 <text x="700" y="615" class="small">Dashboard and GST reconciliation, plus routes for pricing preview</text>
 <text x="700" y="635" class="small">and admin export.</text>

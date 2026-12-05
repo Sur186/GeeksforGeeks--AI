@@ -32,6 +32,16 @@ For billing changes, compare the pricing preview, saved order, printable invoice
 - Convert the settlement amount from the form to a number and validate that it is finite and positive before updating the customer. Use that numeric amount for both the ledger arithmetic and the settlement entry. Test a numeric string against a nonzero prior settled total to catch string concatenation.
 - After implementing the fixes, run `node --test` from the project root and confirm both the Ticket 1 and Ticket 2 tests pass.
 
+## Ticket 3 — Stock & Cancellation
+
+- Limit production changes to `lib/inventory.js` and `cancel()` in `lib/orders.js`, with one approved exception: validate purchase quantities in `routes/orders.js` before checkout. Preserve the Ticket 2 implementation of `orders.list()`.
+- Before implementing a fix, check how checkout builds each order item and how it updates the product. Verify the lookup field (`item.id` matches `product.id`), quantity (`item.qty`), physical stock (`product.stock`), and wholesale reservations (`product.reserved`).
+- Allow a sale for exactly the sellable quantity and reject a sale above it. Preserve the existing reserved-stock semantics.
+- When cancelling an eligible pending order, restore the physical stock deducted at checkout exactly once. Verify that a repeated cancellation leaves stock unchanged. Preserve the existing Khata debit reversal.
+- Use `node:test` and `node:assert` with in-memory fixtures. Preserve all 20 Ticket 1 and Ticket 2 tests and run them alongside the new tests with `node --test`. Do not add dependencies.
+- Reproduce runtime bugs in a temporary project copy. Never modify the original `data/db.json`. Preserve `package.json` and the original state of `package-lock.json`, including its absence.
+- Keep `config.js`, `data/db.json`, and `public/index.html` untracked. Do not expose credentials or customer information. Stage, commit, or push only with explicit approval.
+
 ## Commits and pull requests
 
 This checkout has no pull request template. As a working convention, use a short imperative subject such as `Fix GST rounding on printed invoices`. In the pull request, describe the affected workflow, link the relevant issue if available, and list the checks performed. For invoice changes, include expected and observed rupee amounts. Add a screenshot when the printed layout changes.
