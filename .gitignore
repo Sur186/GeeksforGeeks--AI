@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.bak
+data/*.tmp.json
+.env
+.env.*
+/tmp/
+/coverage/
+npm-debug.log*

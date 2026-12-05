@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">ShopLedger architecture and order flow</title>
+<desc id="desc">I am sure — Based on the source. Read the numbered checkout path down the left. The right shows the other routers, the printable invoice path, and shared configuration.</desc>
+<style>
+text{font:16px sans-serif;fill:#17343c}.title{font-size:32px;font-weight:bold}.section{font-size:20px;font-weight:bold}.file{font-family:monospace;font-weight:bold}.small{font-size:14px}.num{fill:white;font-weight:bold;text-anchor:middle}.path{stroke:#226b71;stroke-width:2;fill:none}.box{fill:white;stroke:#b8cdca}.ticket{fill:#fff1d9;stroke:#a96517}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#226b71"/></marker></defs>
+<rect width="1200" height="800" fill="#f4f8f6"/>
+<text x="32" y="50" class="title">ShopLedger / architecture</text>
+<text x="32" y="79">I am sure — Source-verified modules and request paths</text>
+<rect x="922" y="40" width="20" height="20" class="ticket"/><text x="954" y="56">Invoice ticket module</text>
+<text x="32" y="124" class="section">Placing an order</text>
+<text x="680" y="124" class="section">Other request paths</text>
+<g><rect class="box" x="32" y="144" width="591" height="60" rx="7"/><circle cx="60" cy="174" r="15" fill="#226b71"/><text class="num" x="60" y="180">1</text><text class="file" x="88" y="168">public/</text><text class="small" x="88" y="190">js/app.js reads the cart and posts it to /api/orders.</text><path class="path" d="M60 204v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="218" width="591" height="60" rx="7"/><circle cx="60" cy="248" r="15" fill="#226b71"/><text class="num" x="60" y="254">2</text><text class="file" x="88" y="242">server.js</text><text class="small" x="88" y="264">Parses JSON and mounts the order router under /api.</text><path class="path" d="M60 278v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="292" width="591" height="60" rx="7"/><circle cx="60" cy="322" r="15" fill="#226b71"/><text class="num" x="60" y="328">3</text><text class="file" x="88" y="316">routes/orders.js</text><text class="small" x="88" y="338">POST /orders → lib/store.js reads data/db.json.</text><path class="path" d="M60 352v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="366" width="591" height="60" rx="7"/><circle cx="60" cy="396" r="15" fill="#226b71"/><text class="num" x="60" y="402">4</text><text class="file" x="88" y="390">lib/inventory.js</text><text class="small" x="88" y="412">find resolves catalog prices and HSNs. check tests sellable stock.</text><path class="path" d="M60 426v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="440" width="591" height="60" rx="7"/><circle cx="60" cy="470" r="15" fill="#226b71"/><text class="num" x="60" y="476">5</text><text class="file" x="88" y="464">lib/coupons.js   ·   lib/pricing.js   ·   lib/tax.js</text><text class="small" x="88" y="486">Validate the coupon, allocate it across lines, then tax by slab.</text><path class="path" d="M60 500v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="514" width="591" height="60" rx="7"/><circle cx="60" cy="544" r="15" fill="#226b71"/><text class="num" x="60" y="550">6</text><text class="file" x="88" y="538">lib/ledger.js   ·   lib/inventory.js</text><text class="small" x="88" y="560">For Khata, chargeOrderToKhata checks credit. reserve deducts stock.</text><path class="path" d="M60 574v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="588" width="591" height="60" rx="7"/><circle cx="60" cy="618" r="15" fill="#226b71"/><text class="num" x="60" y="624">7</text><text class="file" x="88" y="612">lib/orders.js   ·   lib/dates.js</text><text class="small" x="88" y="634">add assigns the next order ID, uses today, and appends the order.</text><path class="path" d="M60 648v13" marker-end="url(#arrow)"/></g>
+<g><rect class="box" x="32" y="662" width="591" height="60" rx="7"/><circle cx="60" cy="692" r="15" fill="#226b71"/><text class="num" x="60" y="698">8</text><text class="file" x="88" y="686">lib/store.js → data/db.json</text><text class="small" x="88" y="708">appendAudit records ORDER_CREATED. write saves the database.</text></g>
+<text x="32" y="765">HTTP 201 returns the saved order to the browser.</text>
+<path class="path" d="M623 248H665" marker-end="url(#arrow)"/>
+<rect class="box" x="680" y="144" width="488" height="236" rx="7"/>
+<text x="700" y="173">server.js mounts three other routers under /api</text>
+<text x="700" y="208" class="file">routes/products.js</text><text x="700" y="231" class="small">Catalog, sellable stock, GST percentages, active coupons</text>
+<text x="700" y="268" class="file">routes/customers.js</text><text x="700" y="291" class="small">Customer balances and Khata settlements via lib/ledger.js</text>
+<text x="700" y="328" class="file">routes/reports.js</text><text x="700" y="351" class="small">Dashboard, GST reconciliation, pricing preview, admin export</text>
+<text x="680" y="425" class="section">Printing and reconciliation</text>
+<rect class="box" x="680" y="445" width="488" height="94" rx="7"/>
+<text x="700" y="473" class="file">server.js  GET /orders/:id/invoice</text>
+<text x="700" y="497" class="small">store.read → orders.get → invoice.render</text>
+<text x="700" y="521" class="small">lib/reports.js also calls invoice.computeInvoiceFigures.</text>
+<path class="path" d="M924 539v23" marker-end="url(#arrow)"/>
+<rect class="ticket" x="680" y="565" width="488" height="88" rx="7"/>
+<text x="700" y="594" class="file">lib/invoice.js</text>
+<text x="700" y="618" class="small">computeInvoiceFigures recalculates GST and the coupon.</text>
+<text x="700" y="640" class="small">render prints the figures and flags differences in the grand total.</text>
+<rect class="box" x="680" y="684" width="488" height="87" rx="7"/>
+<text x="700" y="714" class="file">config.js</text>
+<text x="700" y="738" class="small">Shared settings include HSN slabs, fallback GST and coupon rules.</text>
+<text x="700" y="758" class="small">The invoice reads the fallback and coupon definitions directly.</text>
+</svg>
